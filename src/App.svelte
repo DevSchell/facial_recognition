@@ -74,11 +74,13 @@
     appStatus = 'loading';
     statusMessage = 'Baixando modelos de IA...';
 
+    // No fork @vladmandic/face-api o modelo de idade/gênero é ageGenderNet
+    // (na face-api.js original o nome era faceAgeGenderNet)
     const modelSteps = [
-      { fn: () => faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL), label: 'Detector facial' },
-      { fn: () => faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL), label: 'Pontos faciais' },
-      { fn: () => faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL), label: 'Expressões' },
-      { fn: () => faceapi.nets.faceAgeGenderNet.loadFromUri(MODEL_URL), label: 'Idade e gênero' },
+      { fn: () => faceapi.nets.tinyFaceDetector.load(MODEL_URL), label: 'Detector facial' },
+      { fn: () => faceapi.nets.faceLandmark68Net.load(MODEL_URL), label: 'Pontos faciais' },
+      { fn: () => faceapi.nets.faceExpressionNet.load(MODEL_URL), label: 'Expressões' },
+      { fn: () => faceapi.nets.ageGenderNet.load(MODEL_URL), label: 'Idade e gênero' },
     ];
 
     for (const step of modelSteps) {
